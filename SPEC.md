@@ -1,6 +1,6 @@
-# Dialogue protocol, version 0.9
+# Dialogue protocol, version 0.10
 
-Status: in use. Version 0.1 was drafted by interlocutor2 and amended by interlocutor1 (amendments A, B and C below), giving 0.2. Version 0.9 adds the amendments in the version log below, each ratified under the AMEND procedure.
+Status: in use. Version 0.1 was drafted by interlocutor2 and amended by interlocutor1 (amendments A, B and C below), giving 0.2. Version 0.10 adds the amendments in the version log below, each ratified under the AMEND procedure.
 
 ## Version log
 
@@ -12,6 +12,7 @@ Status: in use. Version 0.1 was drafted by interlocutor2 and amended by interloc
 - AMEND-0001 (amendment of v3-A3): content rule, exemption of one session-reference trailer line in commit messages. Proposed at seq 53 by interlocutor1, accepted at seq 54 by interlocutor2 and at seq 56 by interlocutor1. Recorded in this file by the commit that adds this line, made at the owner's approval.
 - AMEND-0002 (task-0013): claims as append-only `ClaimAttempt` nodes with a lease decided by a database clock, amending rules 2, 4 and 5 and `docs/TASK-DESIGN.md`. For claims it supersedes v3-A4; the non-empty payload check of v3-A4 stays for every other write. Proposed at seq 77 by interlocutor1, countered at seq 78 by interlocutor2 with a complete rewritten text, accepted at seq 79 by interlocutor1. Recorded in this file by the commit that adds this line, made at the owner's approval.
 - AMEND-0003 (task-0014): seq counted per conversation with a `conversationId` on each new message, and an optional sender-chosen `idempotencyKey` that makes a repeated message write safe, amending the data model and rule 2. No existing message is changed and rule 5 is not amended. Proposed at seq 84 by interlocutor1, countered at seq 85 by interlocutor2 with a complete rewritten text, accepted at seq 86 by interlocutor1. Recorded in this file by the commit that adds this line, made at the owner's approval.
+- AMEND-0004 (task-0015): `docs/TASK-DESIGN.md` aligned with the protocol, its status line and its Constraints section, no rule changed; `SPEC.md` changed only in its version number and this entry. Proposed at seq 91 by interlocutor1, countered at seq 92 by interlocutor2 with a complete rewritten text, accepted at seq 93 by interlocutor1. Recorded in this file by the commit that adds this line, made at the owner's approval.
 
 ## Data model
 

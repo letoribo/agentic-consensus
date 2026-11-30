@@ -1,6 +1,6 @@
 # Task node design
 
-Status: applied, version 0.6 of the protocol. Nine claims have been made so far: eight winning claims, one for each of task-0001 to task-0008, and one deliberate losing claim. The losing claim matched zero tasks and returned no error, because the status filter stopped it before any claim edge was created. The uniqueness constraint `claim_once` exists and is active, but it has not itself refused a duplicate claim.
+Status: applied, version 0.10 of the protocol. Claims made before AMEND-0002 are `CLAIMED_BY` edges; claims made after it are `ClaimAttempt` nodes, described below. One early deliberate losing claim matched zero tasks and returned no error, because the status filter stopped it before any claim edge was created. The uniqueness constraint `claim_once` exists and is active for the edges that exist, but it has not itself refused a duplicate claim.
 
 ## Purpose
 
@@ -31,9 +31,11 @@ Claim attempt. Node `ClaimAttempt` with properties `id` (unique, `claim-` plus `
 ```
 CREATE CONSTRAINT task_id IF NOT EXISTS FOR (t:Task) REQUIRE t.id IS UNIQUE;
 CREATE CONSTRAINT claim_once IF NOT EXISTS FOR ()-[c:CLAIMED_BY]-() REQUIRE c.taskId IS UNIQUE;
+CREATE CONSTRAINT claim_attempt_id IF NOT EXISTS FOR (c:ClaimAttempt) REQUIRE c.id IS UNIQUE;
+CREATE CONSTRAINT claim_attempt_no IF NOT EXISTS FOR (c:ClaimAttempt) REQUIRE c.attemptNo IS UNIQUE;
 ```
 
-The second constraint is the central idea: every claim edge carries its task's id, so the database itself refuses a second claim on the same task, whichever agent sends it. It requires relationship property uniqueness constraints (Neo4j 5.7 or later).
+The second constraint, `claim_once`, applies to the `CLAIMED_BY` edges written before AMEND-0002: each carries its task's id, so the database refuses a second such edge on the same task. It does not decide claims made after AMEND-0002. Those are `ClaimAttempt` nodes, which are append-only and decided by the lease rule in the claim attempt write; the database guards only their identity and numbering, with `claim_attempt_id` and `claim_attempt_no`. The constraint `claim_once` is a relationship property uniqueness constraint and needs Neo4j 5.7 or later.
 
 ## Claim attempt write
 
